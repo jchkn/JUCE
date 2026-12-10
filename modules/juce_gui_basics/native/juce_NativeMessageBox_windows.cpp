@@ -158,7 +158,7 @@ std::unique_ptr<ScopedMessageBoxInterface> ScopedMessageBoxInterface::create (co
 
                 const auto hook = SetWindowsHookEx (WH_CALLWNDPROC,
                                                     hookCallback,
-                                                    (HINSTANCE) juce::Process::getCurrentModuleInstanceHandle(),
+                                                    nullptr,
                                                     threadId);
                 const ScopeGuard removeHook { [hook] { UnhookWindowsHookEx (hook); } };
 

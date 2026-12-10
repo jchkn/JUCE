@@ -80,11 +80,11 @@ private:
 
     HHOOK mouseWheelHook = SetWindowsHookEx (WH_MOUSE,
                                              mouseWheelHookCallback,
-                                             (HINSTANCE) juce::Process::getCurrentModuleInstanceHandle(),
+                                             nullptr,
                                              GetCurrentThreadId());
     HHOOK keyboardHook = SetWindowsHookEx (WH_GETMESSAGE,
                                            keyboardHookCallback,
-                                           (HINSTANCE) juce::Process::getCurrentModuleInstanceHandle(),
+                                           nullptr,
                                            GetCurrentThreadId());
 };
 
